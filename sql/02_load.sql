@@ -1,0 +1,2 @@
+-- 02_load.sql — Mérida Urban Intelligence
+-- Se implementa en el Paso 3.

@@ -1,0 +1,2 @@
+-- 03_views.sql — Mérida Urban Intelligence
+-- Se implementa en el Paso 2.

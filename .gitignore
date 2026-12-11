@@ -1,0 +1,23 @@
+# Entorno
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Datos crudos: se documentan y se verifican por hash (data/raw/README.md),
+# pero los archivos pesados no se versionan (DENUE > 100 MB por entidad).
+data/raw/**/*
+!data/raw/**/
+!data/raw/README.md
+!data/raw/**/.gitkeep
+
+# Intermedios regenerables
+data/processed/**/*.parquet
+data/processed/**/*.gpkg
+
+# SO / editores
+.DS_Store
+.vscode/
+.idea/
