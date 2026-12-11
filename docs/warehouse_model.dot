@@ -1,0 +1,80 @@
+// Diagrama del modelo dimensional — Mérida Urban Intelligence
+// Regenerar PNG:  dot -Tpng -Gdpi=150 docs/warehouse_model.dot -o docs/warehouse_model.png
+digraph DW {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.5, ranksep=1.1, bgcolor="white",
+         label="Mérida Urban Intelligence — modelo dimensional (esquema dw, PostgreSQL/PostGIS, EPSG:6372)", labelloc=t];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555", arrowhead=crow, arrowtail=none, dir=both];
+
+  dim_fuente [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#D9E8F5"><B>dim_fuente</B></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 fuente_key</TD></TR>
+    <TR><TD ALIGN="LEFT">capa · nombre · institucion<BR ALIGN="LEFT"/>edicion · archivo · sha256<BR ALIGN="LEFT"/>url · grano_original</TD></TR>
+   </TABLE>>];
+
+  dim_ageb [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#D9E8F5"><B>dim_ageb</B>  (conformada)</TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 ageb_key   (-1 = fuera del área)</TD></TR>
+    <TR><TD ALIGN="LEFT">cvegeo (UQ) · cve_ent · cve_mun<BR ALIGN="LEFT"/>cve_loc · cve_ageb · nom_loc<BR ALIGN="LEFT"/>area_km2 · es_isla · en_area_estudio</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#EAF5EA">geom MultiPolygon 6372 (GIST)<BR ALIGN="LEFT"/>centroide Point 6372 (GIST)</TD></TR>
+   </TABLE>>];
+
+  dim_actividad [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#D9E8F5"><B>dim_actividad</B></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 actividad_key</TD></TR>
+    <TR><TD ALIGN="LEFT">codigo_act (UQ) · nombre_act<BR ALIGN="LEFT"/>subsector · sector · nombre_sector<BR ALIGN="LEFT"/>es_comercio_menor · es_servicio</TD></TR>
+   </TABLE>>];
+
+  ref_sector [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#EEEEEE"><B>ref_sector_scian</B></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 sector · nombre_sector · grupo_kpi</TD></TR>
+   </TABLE>>];
+
+  dim_estrato [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#D9E8F5"><B>dim_estrato_personal</B></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 estrato_key</TD></TR>
+    <TR><TD ALIGN="LEFT">per_ocu (UQ) · orden<BR ALIGN="LEFT"/>personas_min · personas_max · tamano</TD></TR>
+   </TABLE>>];
+
+  fact_demo [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F8DDB5"><B>fact_demografia_ageb</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><I>Grano: 1 fila por AGEB urbana (Censo 2020)</I></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑🔗 ageb_key · 🔗 fuente_key</TD></TR>
+    <TR><TD ALIGN="LEFT">pobtot · pobfem · pobmas · p_12ymas<BR ALIGN="LEFT"/>pea · pe_inac · pocupada · pdesocup<BR ALIGN="LEFT"/>pob0_14 · pob15_64 · pob65_mas<BR ALIGN="LEFT"/>p_0a2 … p_18a24 · p_60ymas<BR ALIGN="LEFT"/>vivtot · tvivhab · vivpar_hab<BR ALIGN="LEFT"/>prom_ocup* · graproes*  (*promedios)<BR ALIGN="LEFT"/>n_valores_suprimidos</TD></TR>
+   </TABLE>>];
+
+  fact_estab [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F8DDB5"><B>fact_establecimiento</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><I>Grano: 1 fila por establecimiento DENUE</I></TD></TR>
+    <TR><TD ALIGN="LEFT">🔑 establecimiento_id (ID DENUE)</TD></TR>
+    <TR><TD ALIGN="LEFT">🔗 ageb_key · 🔗 actividad_key<BR ALIGN="LEFT"/>🔗 estrato_key · 🔗 fuente_key</TD></TR>
+    <TR><TD ALIGN="LEFT">n_establecimientos (=1) · fecha_alta<BR ALIGN="LEFT"/>clee · nom_estab · cvegeo_declarado<BR ALIGN="LEFT"/>metodo_asignacion</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#EAF5EA">geom Point 6372 (GIST)</TD></TR>
+   </TABLE>>];
+
+  views [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#E3DAF0"><B>Vistas de KPIs (03_views.sql)</B></TD></TR>
+    <TR><TD ALIGN="LEFT">v_kpi_demografico  (KPIs 1–4)<BR ALIGN="LEFT"/>v_kpi_economico  (KPIs 5–9)<BR ALIGN="LEFT"/>v_actividad_dominante  (KPI 10)<BR ALIGN="LEFT"/>v_kpi_ageb  (todos + geom → Fase 3)<BR ALIGN="LEFT"/>v_kpi_ciudad  (razón de totales)</TD></TR>
+   </TABLE>>];
+
+  dim_ageb      -> fact_demo   [label="1 : 0..1"];
+  dim_ageb      -> fact_estab  [label="1 : N"];
+  dim_actividad -> fact_estab  [label="1 : N"];
+  dim_estrato   -> fact_estab  [label="1 : N"];
+  dim_fuente    -> fact_demo   [label="1 : N"];
+  dim_fuente    -> fact_estab  [label="1 : N"];
+  dim_fuente    -> dim_ageb    [label="1 : N"];
+  ref_sector    -> dim_actividad [label="1 : N"];
+  fact_demo     -> views [style=dashed, arrowhead=normal, dir=forward, color="#7A5BA8"];
+  fact_estab    -> views [style=dashed, arrowhead=normal, dir=forward, color="#7A5BA8"];
+
+  {rank=same; dim_fuente; dim_ageb; dim_actividad; dim_estrato}
+}

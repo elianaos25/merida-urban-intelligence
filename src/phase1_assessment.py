@@ -553,7 +553,8 @@ def kpi_availability(census: dict, polys: dict, denue: dict, crime: dict) -> pd.
         lacking = [v for v in k["vars"] if v in miss_c]
         rows.append({"KPI": k["kpi"], "Fuentes": k["source"], "Variables fuente": ", ".join(k["vars"]),
                      "Estado": "OK" if ok and not lacking else
-                               ("Faltan columnas: " + ", ".join(lacking) if lacking else "Fuente pendiente")})
+                               ("Faltan columnas: " + ", ".join(lacking) if lacking else
+                                "Fuera de alcance (sin datos de delitos)" if "crime" in srcs else "Fuente pendiente")})
     return pd.DataFrame(rows)
 
 
