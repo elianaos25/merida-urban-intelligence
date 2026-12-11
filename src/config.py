@@ -1,7 +1,7 @@
 """Configuración compartida del proyecto (rutas, CRS, reglas de integración).
 
 Todas las fases importan este módulo para que rutas y supuestos vivan en
-un solo lugar: ``config/sources.yaml``.
+un solo lugar: ``src/sources.yaml``.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Any
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-CONFIG_FILE = PROJECT_ROOT / "config" / "sources.yaml"
+CONFIG_FILE = PROJECT_ROOT / "src" / "sources.yaml"
 
 DATA_RAW = PROJECT_ROOT / "data" / "raw"
 DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"

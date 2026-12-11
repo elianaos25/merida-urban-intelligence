@@ -4,7 +4,7 @@
 
 1. **`data/raw/` es inmutable.** Los archivos se guardan tal como se descargaron (incluido el ZIP original si se desea). Ningún script escribe ahí.
 2. **Cada archivo crudo tiene huella digital.** `src/phase1_assessment.py` genera `data/processed/phase1/raw_manifest.csv` con ruta, tamaño, fecha y **SHA-256**. Ese manifiesto sí se versiona: así cualquier persona puede comprobar que trabaja con los mismos insumos aunque los archivos pesados no estén en Git.
-3. **La metadata vive en un solo lugar:** `config/sources.yaml` (institución, URL, grano original, columnas, reglas). El README final la resumirá.
+3. **La metadata vive en un solo lugar:** `src/sources.yaml` (institución, URL, grano original, columnas, reglas). El README final la resumirá.
 4. **Fecha de descarga y versión.** Al descargar, registrar en la tabla de abajo la fecha y la edición (p. ej., *DENUE 05/2025*). DENUE y el dataset de delitos cambian con el tiempo; el Censo y el Marco Geoestadístico 2020 no.
 
 ## Inventario de fuentes
@@ -33,7 +33,7 @@
 - **Censo y polígonos de la misma ronda.** Se usa el Marco Geoestadístico **2020** porque sus `CVEGEO` corresponden exactamente a las AGEB tabuladas en el Censo 2020. Ediciones posteriores del Marco (2023, 2024…) dividen o renombran AGEB y romperían la unión por llave.
 - **Sobre la Encuesta Intercensal 2025.** Es muestral y no publica resultados por AGEB, por eso no reemplaza al Censo 2020 en este nivel. Se documenta como limitación el **desfase temporal**: población 2020 frente a negocios y delitos más recientes.
 - **Delitos — decisión de alcance.** El proyecto se entrega **sin la capa de seguridad pública**. No se encontró una fuente pública ni se obtuvo un dataset aprobado con coordenadas por incidente para Mérida. Por eso los KPIs 11–14 quedan sin implementar (ver `docs/data_dictionary.md`). El pipeline sigue detectando un CSV en `data/raw/seguridad/` por si se obtiene después.
-- **Antecedente.** El SESNSP publica incidencia **a nivel municipal**, sin coordenadas, así que no sirve para el análisis intraurbano. Se requiere el dataset georreferenciado aprobado. Como el formato de origen no es estándar, el script detecta automáticamente las columnas de latitud, longitud, tipo y fecha; si no las encuentra, se fijan en `config/sources.yaml → crime.columns`. **Pendiente:** registrar institución emisora, periodo, licencia y método de georreferenciación (dirección geocodificada, cruce de calles, coordenada de patrulla…), porque eso determina la precisión posicional.
+- **Antecedente.** El SESNSP publica incidencia **a nivel municipal**, sin coordenadas, así que no sirve para el análisis intraurbano. Se requiere el dataset georreferenciado aprobado. Como el formato de origen no es estándar, el script detecta automáticamente las columnas de latitud, longitud, tipo y fecha; si no las encuentra, se fijan en `src/sources.yaml → crime.columns`. **Pendiente:** registrar institución emisora, periodo, licencia y método de georreferenciación (dirección geocodificada, cruce de calles, coordenada de patrulla…), porque eso determina la precisión posicional.
 - **CRS.**
   - Polígonos: CRS nativo de INEGI, Lambert Conforme Cónica, ITRF2008, GRS80 = **EPSG:6372**. Es el CRS de trabajo y no se reproyectan.
   - Puntos: lat/lon WGS84 (EPSG:4326) reproyectados a EPSG:6372.

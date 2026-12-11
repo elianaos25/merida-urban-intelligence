@@ -27,7 +27,7 @@
 El municipio incluye otras localidades urbanas separadas de la mancha principal (p. ej., Caucel, Komchén, Chablekal, San José Tzal). Incluirlas crea **AGEB islas** sin vecinos, que distorsionan las matrices de contigüidad y los estadísticos de Moran.
 
 - **Por defecto** se analiza la **localidad 0001 (Mérida)**, que es "la ciudad".
-- **Alternativa:** cambiar `project.locality_code: null` en `config/sources.yaml` para incluir todas las localidades urbanas. El Paso 4 tendría que tratar las islas (p. ej., pesos KNN).
+- **Alternativa:** cambiar `project.locality_code: null` en `src/sources.yaml` para incluir todas las localidades urbanas. El Paso 4 tendría que tratar las islas (p. ej., pesos KNN).
 - La Fase 1 reporta cuántas islas hay en el alcance elegido.
 
 ## Integración lat/lon → polígono

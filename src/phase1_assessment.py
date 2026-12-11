@@ -457,7 +457,7 @@ def assess_crime(s: Settings, polys: gpd.GeoDataFrame | None) -> dict[str, Any]:
     cols = {k: pick_column(df, src["columns"].get(k), src["candidates"][k]) for k in src["candidates"]}
     if not cols["lat"] or not cols["lon"]:
         return {"found": True, "file": str(path.relative_to(s.raw_dir)), "detected_columns": cols,
-                "error": "No se detectaron columnas lat/lon: fijarlas en config/sources.yaml → crime.columns"}
+                "error": "No se detectaron columnas lat/lon: fijarlas en src/sources.yaml → crime.columns"}
 
     lat, lon = to_num(df[cols["lat"]]), to_num(df[cols["lon"]])
     coord = diagnose_coordinates(lat, lon, s.bbox)

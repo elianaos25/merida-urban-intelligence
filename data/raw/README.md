@@ -12,6 +12,6 @@ data/raw/
 └── seguridad/              <dataset de delitos aprobado>.csv
 ```
 
-Los scripts buscan los archivos por patrón (`config/sources.yaml → glob`), así que pueden quedar
+Los scripts buscan los archivos por patrón (`src/sources.yaml → glob`), así que pueden quedar
 dentro de las subcarpetas que trae cada ZIP. Si hay varios CSV en `seguridad/`, se usa el primero
 en orden alfabético: deja solo el oficial o ajusta el `glob`.

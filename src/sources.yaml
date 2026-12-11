@@ -1,0 +1,123 @@
+# =============================================================================
+# Mérida Urban Intelligence — configuración de fuentes y reglas geográficas
+# Único lugar donde se declaran rutas, claves y supuestos. Todo script lo lee.
+# =============================================================================
+
+project:
+  name: "Mérida Urban Intelligence"
+  state_code: "31"          # Yucatán
+  municipality_code: "050"  # Mérida
+  # Área de estudio: AGEB urbanas de la localidad Mérida (cabecera, 0001).
+  # Poner null para incluir TODAS las localidades urbanas del municipio
+  # (Caucel, Komchén, Chablekal, San José Tzal...). Ver docs/geographic_unit_decision.md
+  locality_code: "0001"
+
+crs:
+  source_wgs84: "EPSG:4326"     # lat/lon de DENUE y delitos
+  working: "EPSG:6372"          # Mexico ITRF2008 / LCC (nativo del Marco Geoestadístico)
+  area_metric: "EPSG:6371"      # Mexico ITRF2008 / UTM 16N (áreas con mínima distorsión local)
+
+# Caja envolvente del municipio de Mérida (INEGI, Compendio municipal 31050):
+# 20°41'–21°12' N, 89°27'–89°49' O; se amplía ~0.03° como tolerancia.
+bbox_wgs84:
+  lat_min: 20.65
+  lat_max: 21.23
+  lon_min: -89.85
+  lon_max: -89.42
+
+spatial_join:
+  predicate: "intersects"        # incluye puntos sobre el límite; empates se resuelven abajo
+  tie_break: "min_cvegeo"        # regla determinista para puntos en frontera compartida
+  nearest_tolerance_m: 25        # SOLO diagnóstico en Fase 1: puntos fuera pero cerca
+
+sources:
+  census:
+    layer: demographic
+    name: "Censo de Población y Vivienda 2020 — Principales resultados por AGEB y manzana urbana (Yucatán)"
+    publisher: "INEGI"
+    url: "https://www.inegi.org.mx/programas/ccpv/2020/#datos_abiertos"
+    data_dictionary: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_agebmza_urbana_cpv2020.pdf"
+    original_grain: "manzana urbana (con filas de totales por AGEB, localidad, municipio y entidad)"
+    glob:                       # SCITEL o datos abiertos (se usa el primero que exista)
+      - "inegi_censo2020/**/RESAGEBURB_31*.csv"
+      - "inegi_censo2020/**/conjunto_de_datos_ageb_urbana_31*.csv"
+    encoding_candidates: ["utf-8", "latin-1"]
+    suppressed_tokens: ["*", "N/D", "N/A", ""]
+    required_columns:
+      keys: [ENTIDAD, MUN, LOC, AGEB, MZA, NOM_LOC]
+      kpi: [POBTOT, POBFEM, POBMAS, P_12YMAS, PEA, PE_INAC, POCUPADA, PDESOCUP,
+            POB0_14, POB15_64, POB65_MAS, P_0A2, P_3A5, P_6A11, P_12A14, P_15A17,
+            P_18A24, P_60YMAS, VIVTOT, TVIVHAB, VIVPAR_HAB, PROM_OCUP, GRAPROES]
+
+  ageb_polygons:
+    layer: geographic
+    name: "Marco Geoestadístico 2020 (versión Censo 2020) — AGEB urbanas, Yucatán (31a.shp)"
+    publisher: "INEGI"
+    url: "https://www.inegi.org.mx/temas/mg/#descargas"
+    original_grain: "AGEB urbana (polígono)"
+    glob: "inegi_marco_geo2020/**/31a.shp"
+    key_column: "CVEGEO"           # 13 caracteres: EE+MMM+LLLL+AAAA
+    required_columns: [CVEGEO, CVE_ENT, CVE_MUN, CVE_LOC, CVE_AGEB]
+
+  municipality_polygons:          # opcional: contexto cartográfico y recorte
+    layer: geographic
+    name: "Marco Geoestadístico 2020 — Áreas geoestadísticas municipales (31mun.shp)"
+    publisher: "INEGI"
+    url: "https://www.inegi.org.mx/temas/mg/#descargas"
+    glob: "inegi_marco_geo2020/**/31mun.shp"
+    optional: true
+
+  denue:
+    layer: economic
+    name: "Directorio Estadístico Nacional de Unidades Económicas (DENUE), Yucatán"
+    publisher: "INEGI"
+    url: "https://www.inegi.org.mx/app/descarga/?ti=6"
+    original_grain: "establecimiento (punto lat/lon)"
+    glob: "inegi_denue/**/denue_inegi_31*.csv"
+    encoding_candidates: ["utf-8", "latin-1"]
+    # Nombres en minúsculas: el script normaliza los encabezados (DENUE recientes vienen en MAYÚSCULAS).
+    # Una lista indica nombres alternativos según la edición del DENUE.
+    columns:
+      id: id
+      name: nom_estab
+      scian_code: codigo_act
+      scian_name: nombre_act
+      size: per_ocu
+      ent: cve_ent
+      mun: cve_mun
+      loc: cve_loc
+      ageb: [ageb, cve_ageb]
+      block: [manzana, cve_mza]
+      lat: latitud
+      lon: longitud
+      date: fecha_alta
+    # Clasificación sectorial SCIAN (2 dígitos) usada por los KPIs
+    retail_sectors: ["46"]                                  # Comercio al por menor
+    service_sectors: ["51", "52", "53", "54", "55", "56",   # Servicios privados no
+                      "61", "62", "71", "72", "81"]         # financieros + financieros
+    # 93 (actividades legislativas/gubernamentales) se excluye de "servicios"
+
+  crime:
+    layer: public_safety
+    name: "Incidencia delictiva georreferenciada — Mérida (dataset aprobado por el instructor)"
+    publisher: "POR DEFINIR (registrar institución emisora, fecha de corte y licencia)"
+    url: "POR DEFINIR"
+    original_grain: "incidente (punto lat/lon)"
+    glob: "seguridad/**/*.csv"
+    encoding_candidates: ["utf-8", "latin-1"]
+    # Si el archivo usa otros nombres, fijarlos aquí; si quedan en null,
+    # phase1_assessment.py intenta detectarlos con los candidatos.
+    columns:
+      id: null
+      lat: null
+      lon: null
+      crime_type: null
+      date: null
+      time: null
+    candidates:
+      id: [id, folio, id_incidente, no_reporte, fid]
+      lat: [latitud, lat, latitude, y, coord_y]
+      lon: [longitud, lon, lng, long, longitude, x, coord_x]
+      crime_type: [delito, tipo_delito, categoria, categoria_delito, tipo, crime_type, subtipo_delito]
+      date: [fecha, fecha_hechos, fecha_hecho, fecha_inicio, fecha_incidente, date, fecha_denuncia]
+      time: [hora, hora_hechos, hora_hecho, hora_incidente, time]
