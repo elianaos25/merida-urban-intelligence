@@ -1,0 +1,146 @@
+{
+  "generated": "2026-12-11T09:42:45",
+  "study_area_prefix": "310500001",
+  "census": {
+    "found": true,
+    "file": "inegi_censo2020\\ageb_mza_urbana_31_cpv2020\\conjunto_de_datos\\conjunto_de_datos_ageb_urbana_31_cpv2020.csv",
+    "encoding": "utf-8",
+    "n_rows_file": 40140,
+    "n_columns": 232,
+    "rows_by_level_municipality": {
+      "manzana": 16540,
+      "ageb": 526,
+      "localidad": 6,
+      "municipio": 1
+    },
+    "n_ageb_rows_scope": 483,
+    "n_manzana_rows_scope": 15735,
+    "missing_required_columns": [],
+    "duplicated_cvegeo_ageb": 0,
+    "pop_scope_total": 921771.0,
+    "n_ageb_pop_zero": 5,
+    "n_ageb_total_neq_sum_manzanas": 0
+  },
+  "ageb_polygons": {
+    "found": true,
+    "file": "inegi_marco_geo2020\\conjunto_de_datos\\31a.shp",
+    "crs_present": true,
+    "crs_name": "MEXICO_ITRF_2008_LCC",
+    "crs_epsg_detected": 6372,
+    "is_projected": true,
+    "equals_working_crs": false,
+    "prj_wkt_head": "PROJCRS[\"MEXICO_ITRF_2008_LCC\",BASEGEOGCRS[\"ITRF2008\",DATUM[\"International Terrestrial Reference Frame 2008\",ELLIPSOID[\"GRS 1980\",6378137,298.257222101,LENGTHUN",
+    "shift_to_working_crs_m": 0.0,
+    "crs_equivalent_to_working": true,
+    "missing_required_columns": [],
+    "n_polygons_state": 1532,
+    "n_cvegeo_bad_length_state": 0,
+    "n_polygons_scope": 483,
+    "duplicated_cvegeo": 0,
+    "geom_types": {
+      "Polygon": 483
+    },
+    "n_empty": 0,
+    "n_invalid": 0,
+    "invalid_reasons": {},
+    "area_km2_total": 237.288,
+    "area_km2_min": 0.01236,
+    "area_km2_median": 0.4103,
+    "area_km2_max": 6.615,
+    "area_diff_lcc_vs_utm_pct_mean": -0.994,
+    "n_overlap_pairs_gt_1m2": 0,
+    "overlap_area_m2": 0.0,
+    "n_islands": 1,
+    "islands": [
+      "3105000017039"
+    ]
+  },
+  "denue": {
+    "found": true,
+    "file": "inegi_denue\\conjunto_de_datos\\denue_inegi_31_.csv",
+    "encoding": "latin-1",
+    "n_rows_file": 146448,
+    "n_rows_municipality": 56948,
+    "missing_expected_columns": [],
+    "duplicated_id": 0,
+    "duplicated_full_row": 0,
+    "n_retail": 19452,
+    "n_service": 29446,
+    "size_categories": {
+      "0 a 5 personas": 45609,
+      "6 a 10 personas": 5370,
+      "11 a 30 personas": 4177,
+      "31 a 50 personas": 774,
+      "51 a 100 personas": 521,
+      "101 a 250 personas": 334,
+      "251 y más personas": 163
+    },
+    "top_sectors": [
+      {
+        "sector_scian": "46",
+        "n": 19452
+      },
+      {
+        "sector_scian": "81",
+        "n": 9479
+      },
+      {
+        "sector_scian": "72",
+        "n": 8261
+      },
+      {
+        "sector_scian": "62",
+        "n": 4213
+      },
+      {
+        "sector_scian": "43",
+        "n": 2073
+      },
+      {
+        "sector_scian": "31",
+        "n": 2024
+      },
+      {
+        "sector_scian": "61",
+        "n": 1896
+      },
+      {
+        "sector_scian": "54",
+        "n": 1754
+      },
+      {
+        "sector_scian": "53",
+        "n": 1245
+      },
+      {
+        "sector_scian": "33",
+        "n": 1238
+      }
+    ],
+    "coordinates": {
+      "n_records": 56948,
+      "n_missing_coord": 0,
+      "n_zero_coord": 0,
+      "n_inside_bbox": 56948,
+      "n_swapped_latlon": 0,
+      "n_lon_missing_sign": 0,
+      "n_outside_bbox_other": 0
+    },
+    "spatial_join": {
+      "dataset": "denue",
+      "n_points_in_bbox": 56948,
+      "n_assigned": 54958,
+      "pct_assigned": 96.51,
+      "n_boundary_ties": 0,
+      "n_unassigned": 1990,
+      "n_unassigned_within_25m": 77,
+      "n_polygons_with_points": 472,
+      "n_polygons_total": 483,
+      "pct_agree_with_declared_ageb": 99.91
+    }
+  },
+  "crime": {
+    "found": false,
+    "glob": "seguridad/**/*.csv"
+  }
+}

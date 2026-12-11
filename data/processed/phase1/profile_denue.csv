@@ -1,0 +1,48 @@
+source,column,n_blank,pct_blank,n_unique,numeric_share_pct,examples
+denue,id,0,0.0,56948,100.0,8702860 | 11845766 | 11826222
+denue,clee,0,0.0,56948,0.0,31050115113000031000000000U6 | 31050112515000021000000000U6 | 31050115111000191000000000U2
+denue,nom_estab,0,0.0,48102,0.0,AGROPRODUCTOS DE YUCATAN | AQUAFARM GEOTANQUES DE MEXICO | CONTROL DE PLAGAS CORMAR
+denue,raz_social,41212,72.37,9371,0.0,AGROPORDUCTOS DE YUCATAN SA DE CV | CORMAR  | COOPORATIVO ACUICOLA ENMANUEL SA DE CV
+denue,codigo_act,0,0.0,746,100.0,115113 | 112515 | 115111
+denue,nombre_act,0,0.0,746,0.0,Beneficio de productos agrícolas | Piscicultura en agua dulce | Servicios de fumigación agrícola
+denue,per_ocu,0,0.0,7,0.0,0 a 5 personas | 11 a 30 personas | 6 a 10 personas
+denue,tipo_vial,0,0.0,17,0.0,CALLE | PERIFERICO | CARRETERA
+denue,nom_vial,0,0.0,1563,68.9,14 | 21 | 39 A
+denue,tipo_v_e_1,0,0.0,20,0.0,CALLE | ANDADOR | AVENIDA
+denue,nom_v_e_1,0,0.0,1288,71.3,NINGUNO | 21 | 28
+denue,tipo_v_e_2,0,0.0,19,0.0,CALLE | AVENIDA | CERRADA
+denue,nom_v_e_2,0,0.0,1301,70.9,33 | 24 | 26
+denue,tipo_v_e_3,0,0.0,21,0.0,CALLE | PRIVADA | ANDADOR
+denue,nom_v_e_3,0,0.0,1412,67.7,12 F | 19 | 41
+denue,numero_ext,16605,29.16,1510,100.0,99 | 350 | 182
+denue,letra_ext,29112,51.12,412,1.9,SN | C | A
+denue,edificio,55864,98.1,349,5.3,CENTRO Y PLAZA COMERCIAL | SOFIMEX | EDIFICIO SIN NOMBRE
+denue,edificio_e,50228,88.2,23,0.0,PISO 3 | PLANTA BAJA | PISO 2
+denue,numero_int,53078,93.2,557,100.0,0 | 1 | 3
+denue,letra_int,55661,97.74,365,5.8,SN | E | A
+denue,tipo_asent,0,0.0,36,0.0,LOCALIDAD | FRACCIONAMIENTO | COLONIA
+denue,nomb_asent,0,0.0,969,0.0,CHOLUL | DZUNUNCAN | MONTEALBAN
+denue,tipocencom,49112,86.24,18,0.0,EDIFICIO COMERCIAL Y DE SERVICIOS | CENTRO Y PLAZA COMERCIAL | OTRO
+denue,nom_cencom,49111,86.24,645,0.3,EDIFICIO BLACK | TORRE VERTICE | PLAZA ORIENTE
+denue,num_local,49109,86.23,1577,56.8,302 | 6 | 16
+denue,cod_postal,0,0.0,215,100.0,97305 | 97315 | 97114
+denue,cvegeo,0,0.0,11981,91.3,3105000843568049 | 3105000902057033 | 3105000013939015
+denue,cve_ent,0,0.0,1,100.0,31
+denue,entidad,0,0.0,1,0.0,Yucatán
+denue,cve_mun,0,0.0,1,100.0,050
+denue,municipio,0,0.0,1,0.0,Mérida
+denue,cve_loc,0,0.0,49,100.0,0084 | 0090 | 0001
+denue,localidad,0,0.0,49,0.0,Cholul                                                                                                         | Dzununcán                                                                                                      | Mérida                                                                                                        
+denue,cve_ageb,0,0.0,525,91.3,3568 | 2057 | 3939
+denue,cve_mza,0,0.0,109,100.0,049 | 033 | 015
+denue,telefono,27669,48.59,28145,100.0,9992227473 | 9993570637 | 9999448764
+denue,correoelec,37716,66.23,15624,0.0,PURINACEDIMMERIDA@HOTMAIL.COM | ABSG@PRODIGY.NET.COM | COSTAFISH@OUTLOOK.COM
+denue,www,48223,84.68,5253,0.0,WWW.YALPLAN.COM | AESMEX.COM | WWW.CFE.MX
+denue,tipounieco,0,0.0,2,0.0,Fijo | Semifijo
+denue,latitud,0,0.0,48591,100.0,21.03466868 | 20.86667762 | 21.01959773
+denue,longitud,0,0.0,48620,100.0,-89.55347086 | -89.66191292 | -89.60148093
+denue,fecha_alta,0,0.0,28,0.0,2019-11 | 2025-05 | 2025-04
+denue,sector2,0,0.0,23,100.0,11 | 21 | 22
+denue,is_retail,0,0.0,2,0.0,False | True
+denue,is_service,0,0.0,2,0.0,False | True
+denue,cvegeo_declared,0,0.0,563,91.3,3105000843568 | 3105000902057 | 3105000013939

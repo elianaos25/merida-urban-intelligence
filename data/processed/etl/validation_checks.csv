@@ -1,0 +1,15 @@
+chequeo,esperado,obtenido,ok
+Filas dim_ageb = polígonos en staging,483,483,True
+Filas fact_demografia_ageb = AGEB censales en staging,483,483,True
+Filas fact_establecimiento = establecimientos limpios,56948,56948,True
+AGEB del área de estudio sin fila censal,0,0,True
+AGEB censales sin polígono (perdidas en el join),0,0,True
+Población total DW = staging,921771,921771,True
+Geometrías inválidas en dim_ageb,0,0,True
+Geometrías con SRID distinto de 6372,0,0,True
+Establecimientos asignados que PostGIS NO ubica en su AGEB (recheck ST_Intersects),0,0,True
+"Establecimientos ""fuera"" que sí caen en alguna AGEB (recheck PostGIS)",0,0,True
+Establecimientos con actividad no determinada (actividad_key = -1),0,0,True
+Establecimientos con estrato no reconocido (estrato_key = -1),0,0,True
+CVEGEO duplicados en dim_ageb,0,0,True
+Coincidencia AGEB espacial vs AGEB declarada por DENUE (%),>= 95,99.91,True

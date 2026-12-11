@@ -1,0 +1,38 @@
+{
+  "ejecutado": "2026-12-11T09:16:37",
+  "area_estudio": "310500001",
+  "censo": {
+    "filas_archivo": 40140,
+    "filas_ageb": 483,
+    "duplicados_eliminados": 0,
+    "valores_suprimidos_total": 156,
+    "ageb_pobtot_nulo": 0
+  },
+  "poligonos": {
+    "poligonos": 483,
+    "invalidos_reparados": 0,
+    "islas": [
+      "3105000017039"
+    ],
+    "area_total_km2": 237.288,
+    "crs_reproyectado": false
+  },
+  "denue": {
+    "filas_archivo": 146448,
+    "filas_municipio": 56948,
+    "sin_id": 0,
+    "duplicados_id": 0,
+    "latlon_invertidos_corregidos": 0,
+    "longitud_sin_signo_corregida": 0,
+    "descartados_coordenadas": 0,
+    "establecimientos_limpios": 56948,
+    "fecha_alta_no_parseable": 6
+  },
+  "union_espacial": {
+    "dentro_area_estudio": 54958,
+    "fuera_area_estudio": 1990,
+    "empates_frontera": 0,
+    "pct_coincide_ageb_declarada": 99.91
+  },
+  "validaciones_ok": true
+}

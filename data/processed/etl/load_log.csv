@@ -1,0 +1,5 @@
+tabla,filas_origen,filas_cargadas,filas_descartadas,nota
+dim_ageb,483,483,0,AGEB urbanas del área de estudio
+fact_demografia_ageb,40140,483,,Cambio de grano: manzana/AGEB/localidad → solo filas de total por AGEB
+fact_establecimiento,56948,56948,0,Municipio de Mérida; ageb_key = -1 fuera del área de estudio
+dim_actividad,,746,,Clases SCIAN presentes en DENUE

@@ -1,0 +1,30 @@
+source,column,n_blank,pct_blank,n_unique,numeric_share_pct,examples
+census_ageb,ENTIDAD,0,0.0,1,100.0,31
+census_ageb,MUN,0,0.0,1,100.0,050
+census_ageb,LOC,0,0.0,1,100.0,0001
+census_ageb,AGEB,0,0.0,483,90.5,0027 | 0031 | 0120
+census_ageb,MZA,0,0.0,1,100.0,000
+census_ageb,NOM_LOC,0,0.0,1,0.0,Total AGEB urbana
+census_ageb,POBTOT,0,0.0,442,100.0,21 | 253 | 1444
+census_ageb,POBFEM,0,0.0,432,99.4,9 | 128 | 795
+census_ageb,POBMAS,0,0.0,414,99.4,12 | 125 | 649
+census_ageb,P_12YMAS,0,0.0,443,99.4,20 | 209 | 1323
+census_ageb,PEA,0,0.0,420,99.4,15 | 155 | 783
+census_ageb,PE_INAC,0,0.0,396,99.2,5 | 52 | 535
+census_ageb,POCUPADA,0,0.0,427,99.4,15 | 153 | 767
+census_ageb,PDESOCUP,0,0.0,52,90.3,0 | * | 16
+census_ageb,POB0_14,0,0.0,374,98.8,* | 48 | 160
+census_ageb,POB15_64,0,0.0,448,99.4,19 | 195 | 947
+census_ageb,POB65_MAS,0,0.0,294,98.3,* | 10 | 337
+census_ageb,P_0A2,0,0.0,152,98.1,* | 12 | 29
+census_ageb,P_3A5,0,0.0,176,98.1,0 | 15 | 31
+census_ageb,P_6A11,0,0.0,258,99.4,0 | 17 | 61
+census_ageb,P_12A14,0,0.0,179,98.1,0 | 4 | 39
+census_ageb,P_15A17,0,0.0,186,97.9,* | 7 | 39
+census_ageb,P_18A24,0,0.0,305,98.3,* | 23 | 137
+census_ageb,P_60YMAS,0,0.0,326,97.9,* | 13 | 449
+census_ageb,VIVTOT,0,0.0,411,100.0,208 | 361 | 563
+census_ageb,TVIVHAB,0,0.0,388,99.4,10 | 108 | 509
+census_ageb,VIVPAR_HAB,0,0.0,387,98.8,6 | 93 | 446
+census_ageb,PROM_OCUP,0,0.0,153,99.4,2.1 | 2.34 | 2.84
+census_ageb,GRAPROES,0,0.0,359,99.4,12.5 | 15.23 | 12.52

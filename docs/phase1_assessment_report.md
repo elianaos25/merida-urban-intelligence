@@ -1,5 +1,5 @@
 # Reporte de Fase 1 — Evaluación de datos y geografía
-_Generado automáticamente por `src/phase1_assessment.py` el 2026-12-11 07:35._
+_Generado automáticamente por `src/phase1_assessment.py` el 2026-12-11 09:42._
 
 **Área de estudio:** prefijo CVEGEO `310500001` (entidad 31, municipio 050, localidad 0001). **CRS de trabajo:** EPSG:6372; **áreas:** EPSG:6371.
 
@@ -318,22 +318,22 @@ _Generado automáticamente por `src/phase1_assessment.py` el 2026-12-11 07:35._
 | denue     |              56948 |        54958 |          96.51 |                 0 |           1990 |                        77 |                      472 |                483 |                          99.91 |
 
 ## 8. Variables fuente requeridas por KPI (preliminar)
-| KPI                                 | Fuentes              | Variables fuente                                | Estado           |
-|:------------------------------------|:---------------------|:------------------------------------------------|:-----------------|
-| Total Population                    | census               | POBTOT                                          | OK               |
-| Population Density                  | census+ageb_polygons | POBTOT, geometry (área km²)                     | OK               |
-| Economically Active Population Rate | census               | PEA, P_12YMAS                                   | OK               |
-| Population by Age Group             | census               | POB0_14, POB15_64, POB65_MAS, P_18A24, P_60YMAS | OK               |
-| Total Businesses                    | denue                | id, latitud, longitud                           | OK               |
-| Business Density                    | denue+ageb_polygons  | id, geometry (área km²)                         | OK               |
-| Businesses per 1,000 Residents      | denue+census         | id, POBTOT                                      | OK               |
-| Retail Density                      | denue                | codigo_act (sector 46)                          | OK               |
-| Service Density                     | denue                | codigo_act (sectores 51–81)                     | OK               |
-| Dominant Economic Activity          | denue                | codigo_act, nombre_act                          | OK               |
-| Total Crime Incidents               | crime                | lat, lon                                        | Fuente pendiente |
-| Crime Rate                          | crime+census         | lat, lon, POBTOT                                | Fuente pendiente |
-| Incidents by Type and Time          | crime                | crime_type, date, time (opcional)               | Fuente pendiente |
-| Crime relative to Business Activity | crime+denue          | lat, lon, id (DENUE)                            | Fuente pendiente |
+| KPI                                 | Fuentes              | Variables fuente                                | Estado                                  |
+|:------------------------------------|:---------------------|:------------------------------------------------|:----------------------------------------|
+| Total Population                    | census               | POBTOT                                          | OK                                      |
+| Population Density                  | census+ageb_polygons | POBTOT, geometry (área km²)                     | OK                                      |
+| Economically Active Population Rate | census               | PEA, P_12YMAS                                   | OK                                      |
+| Population by Age Group             | census               | POB0_14, POB15_64, POB65_MAS, P_18A24, P_60YMAS | OK                                      |
+| Total Businesses                    | denue                | id, latitud, longitud                           | OK                                      |
+| Business Density                    | denue+ageb_polygons  | id, geometry (área km²)                         | OK                                      |
+| Businesses per 1,000 Residents      | denue+census         | id, POBTOT                                      | OK                                      |
+| Retail Density                      | denue                | codigo_act (sector 46)                          | OK                                      |
+| Service Density                     | denue                | codigo_act (sectores 51–81)                     | OK                                      |
+| Dominant Economic Activity          | denue                | codigo_act, nombre_act                          | OK                                      |
+| Total Crime Incidents               | crime                | lat, lon                                        | Fuera de alcance (sin datos de delitos) |
+| Crime Rate                          | crime+census         | lat, lon, POBTOT                                | Fuera de alcance (sin datos de delitos) |
+| Incidents by Type and Time          | crime                | crime_type, date, time (opcional)               | Fuera de alcance (sin datos de delitos) |
+| Crime relative to Business Activity | crime+denue          | lat, lon, id (DENUE)                            | Fuera de alcance (sin datos de delitos) |
 
 ## 9. Figuras
 ![phase1_point_in_polygon_test](../outputs/maps/phase1_point_in_polygon_test.png)

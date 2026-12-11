@@ -26,6 +26,10 @@ esda>=2.5
 splot>=1.1
 mapclassify>=2.6
 
+# --- Reporte técnico (PDF) ----------------------------------------------
+reportlab>=4.0
+pypdf>=4.0
+
 # --- Visualización y notebooks --------------------------------------------
 matplotlib>=3.8
 seaborn>=0.13
