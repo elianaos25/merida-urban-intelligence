@@ -70,9 +70,12 @@ class Settings:
 
     def find_file(self, key: str) -> Path | None:
         """Primer archivo que coincide con el glob de la fuente (orden alfabético)."""
-        pattern = self.source(key)["glob"]
-        matches = sorted(self.raw_dir.glob(pattern))
-        return matches[0] if matches else None
+        patterns = self.source(key)["glob"]
+        for pattern in [patterns] if isinstance(patterns, str) else patterns:
+            matches = sorted(self.raw_dir.glob(pattern))
+            if matches:
+                return matches[0]
+        return None
 
 
 def load_settings(raw_dir: Path | str | None = None) -> Settings:

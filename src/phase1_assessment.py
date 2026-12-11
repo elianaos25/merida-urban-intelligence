@@ -207,7 +207,7 @@ def pick_column(df: pd.DataFrame, configured: str | None, candidates: list[str])
 def raw_manifest(s: Settings) -> pd.DataFrame:
     rows = []
     for p in sorted(s.raw_dir.rglob("*")):
-        if p.is_file() and p.name not in {".gitkeep", "README.md"}:
+        if p.is_file() and p.name not in {".gitkeep", "README.md", "download_log.csv"}:
             rows.append({
                 "path": str(p.relative_to(s.raw_dir)),
                 "size_mb": round(p.stat().st_size / 1e6, 3),
@@ -307,8 +307,21 @@ def assess_polygons(s: Settings) -> dict[str, Any]:
     crs_info["equals_working_crs"] = gdf.crs.equals(CRS.from_user_input(s.crs_working))
     crs_info["prj_wkt_head"] = gdf.crs.to_wkt()[:160]
     if not crs_info["equals_working_crs"]:
-        log.info("Reproyectando AGEB %s → %s", gdf.crs.name, s.crs_working)
-        gdf = gdf.to_crs(s.crs_working)
+        # Los .prj de INEGI (p. ej. "MEXICO_ITRF_2008_LCC") no siempre traen código EPSG.
+        # Si la transformación al CRS de trabajo desplaza < 1 cm, son la misma proyección:
+        # se etiqueta como EPSG:6372 sin reproyectar (no se alteran coordenadas).
+        probe = gdf.geometry.iloc[[0]].representative_point()
+        shift = float(probe.distance(probe.to_crs(s.crs_working).set_crs(gdf.crs, allow_override=True)).iloc[0])
+        crs_info["shift_to_working_crs_m"] = round(shift, 6)
+        if shift < 0.01:
+            crs_info["crs_equivalent_to_working"] = True
+            log.info("CRS %s equivalente a %s (desplazamiento %.6f m): se etiqueta sin reproyectar",
+                     gdf.crs.name, s.crs_working, shift)
+            gdf = gdf.set_crs(s.crs_working, allow_override=True)
+        else:
+            crs_info["crs_equivalent_to_working"] = False
+            log.info("Reproyectando AGEB %s → %s", gdf.crs.name, s.crs_working)
+            gdf = gdf.to_crs(s.crs_working)
 
     missing = [c for c in src["required_columns"] if c not in gdf.columns]
     gdf["CVEGEO"] = gdf["CVEGEO"].astype(str).str.strip()
@@ -319,7 +332,9 @@ def assess_polygons(s: Settings) -> dict[str, Any]:
 
     # Validez geométrica
     valid = gdf.geometry.is_valid
-    reasons = gdf.loc[~valid].geometry.apply(explain_validity).str.split("[").str[0].value_counts()
+    invalid_geoms = gdf.loc[~valid].geometry
+    reasons = (invalid_geoms.apply(lambda g: explain_validity(g).split("[")[0]).value_counts()
+               if len(invalid_geoms) else pd.Series(dtype=int))
     geom_types = gdf.geom_type.value_counts().to_dict()
     empty = int(gdf.geometry.is_empty.sum())
     gdf_fixed = gdf.copy()
@@ -379,9 +394,15 @@ def assess_denue(s: Settings, polys: gpd.GeoDataFrame | None) -> dict[str, Any]:
     if path is None:
         log.warning("DENUE: archivo no encontrado (%s)", src["glob"])
         return {"found": False, "glob": src["glob"]}
-    c = src["columns"]
     df, enc = read_csv_robust(path, src["encoding_candidates"])
-    missing = [v for v in c.values() if v not in df.columns]
+    df.columns = [col.lower() for col in df.columns]
+    c, missing = {}, []
+    for key, names in src["columns"].items():
+        names = [names] if isinstance(names, str) else names
+        found = next((n for n in names if n in df.columns), None)
+        c[key] = found or names[0]
+        if found is None:
+            missing.append("/".join(names))
 
     for col, w in ((c["ent"], 2), (c["mun"], 3), (c["loc"], 4), (c["ageb"], 4)):
         if col in df.columns:

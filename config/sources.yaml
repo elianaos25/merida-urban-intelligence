@@ -38,7 +38,9 @@ sources:
     url: "https://www.inegi.org.mx/programas/ccpv/2020/#datos_abiertos"
     data_dictionary: "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/fd_agebmza_urbana_cpv2020.pdf"
     original_grain: "manzana urbana (con filas de totales por AGEB, localidad, municipio y entidad)"
-    glob: "inegi_censo2020/**/RESAGEBURB_31*.csv"
+    glob:                       # SCITEL o datos abiertos (se usa el primero que exista)
+      - "inegi_censo2020/**/RESAGEBURB_31*.csv"
+      - "inegi_censo2020/**/conjunto_de_datos_ageb_urbana_31*.csv"
     encoding_candidates: ["utf-8", "latin-1"]
     suppressed_tokens: ["*", "N/D", "N/A", ""]
     required_columns:
@@ -73,6 +75,8 @@ sources:
     original_grain: "establecimiento (punto lat/lon)"
     glob: "inegi_denue/**/denue_inegi_31*.csv"
     encoding_candidates: ["utf-8", "latin-1"]
+    # Nombres en minúsculas: el script normaliza los encabezados (DENUE recientes vienen en MAYÚSCULAS).
+    # Una lista indica nombres alternativos según la edición del DENUE.
     columns:
       id: id
       name: nom_estab
@@ -82,8 +86,8 @@ sources:
       ent: cve_ent
       mun: cve_mun
       loc: cve_loc
-      ageb: ageb
-      block: manzana
+      ageb: [ageb, cve_ageb]
+      block: [manzana, cve_mza]
       lat: latitud
       lon: longitud
       date: fecha_alta

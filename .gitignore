@@ -11,6 +11,7 @@ __pycache__/
 data/raw/**/*
 !data/raw/**/
 !data/raw/README.md
+!data/raw/download_log.csv
 !data/raw/**/.gitkeep
 
 # Intermedios regenerables
