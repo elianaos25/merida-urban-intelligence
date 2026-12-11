@@ -12,7 +12,7 @@ para la ciudad de Mérida, Yucatán, a nivel **AGEB urbana**.
 - [x] **Fase 1 — Datos y geografía:** fuentes, unidad geográfica y prueba de integración espacial
 - [x] Fase 2A — Diseño del Data Warehouse: modelo, diagrama, diccionario, `01_schema.sql`, `03_views.sql`
 - [x] Fase 2B — ETL y carga a PostgreSQL/PostGIS (`src/etl_pipeline.py`, `sql/02_load.sql`)
-- [ ] Fase 3 — Analítica espacial
+- [x] Fase 3 — Analítica espacial (`src/spatial_analysis.py`, `notebooks/03_spatial_analysis.ipynb`)
 
 ## Inicio rápido (Fase 1)
 ```bash
@@ -30,6 +30,12 @@ python -m src.run_sql --check      # conexión a PostgreSQL/PostGIS (.env; ver d
 python -m src.etl_pipeline         # RAW → CLEAN → SPATIAL JOIN → staging → 02_load.sql → 03_views.sql
 ```
 Imprime la bitácora de carga, 14 validaciones de integridad y los KPIs del área de estudio.
+
+## Analítica espacial (Fase 3)
+```bash
+python -m src.spatial_analysis     # lee SOLO dw.v_kpi_ageb → mapas, correlaciones, Moran, LISA, bivariado
+```
+Mapas en `outputs/maps/`, tablas y figuras en `outputs/figures/`, resumen en `docs/phase3_results.md`.
 
 ## Documentación
 - `docs/warehouse_model.png` — modelo dimensional · `docs/data_dictionary.md` — diccionario y definiciones de KPIs

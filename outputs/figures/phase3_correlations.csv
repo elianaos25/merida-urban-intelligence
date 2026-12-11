@@ -1,0 +1,6 @@
+x,y,n,spearman_rho,spearman_p,pearson_r,pearson_p,pearson_sobre
+densidad_poblacion_km2,densidad_establecimientos_km2,483,0.457,2.792473983424809e-26,0.523,3.283957278036612e-35,log(1+x) vs log(1+y)
+escolaridad_promedio,densidad_servicios_km2,467,-0.04,0.3922018951039595,-0.128,0.005509929629248458,x vs log(1+y)
+tasa_pea_pct,establecimientos_por_1000_hab,467,-0.362,6.038326922349412e-16,-0.31,7.122499291452319e-12,x vs log(1+y)
+pct_65_mas,densidad_comercio_menor_km2,465,0.376,4.572962101472567e-17,0.317,2.5732228480948127e-12,x vs log(1+y)
+escolaridad_promedio,tasa_pea_pct,467,-0.096,0.03818372672957848,-0.123,0.007676736303997125,x vs y

@@ -1,0 +1,13 @@
+variable,transformacion,pesos,n,I,E[I],z_sim,p_sim,significativo
+densidad_poblacion_km2,log,queen,483,0.3716,-0.0021,12.93,0.001,True
+densidad_poblacion_km2,log,knn6,483,0.2468,-0.0021,10.18,0.001,True
+densidad_establecimientos_km2,log,queen,483,0.4998,-0.0021,16.91,0.001,True
+densidad_establecimientos_km2,log,knn6,483,0.4714,-0.0021,19.39,0.001,True
+tasa_pea_pct,ninguna,queen,467,0.56,-0.0021,18.35,0.001,True
+tasa_pea_pct,ninguna,knn6,467,0.5422,-0.0021,21.09,0.001,True
+escolaridad_promedio,ninguna,queen,467,0.7765,-0.0021,26.56,0.001,True
+escolaridad_promedio,ninguna,knn6,467,0.7572,-0.0021,29.96,0.001,True
+densidad_servicios_km2,log,queen,483,0.5401,-0.0021,17.89,0.001,True
+densidad_servicios_km2,log,knn6,483,0.4812,-0.0021,19.25,0.001,True
+establecimientos_por_1000_hab,log,queen,467,0.4474,-0.0021,15.18,0.001,True
+establecimientos_por_1000_hab,log,knn6,467,0.4289,-0.0021,16.8,0.001,True
